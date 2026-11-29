@@ -2,6 +2,8 @@
 
 Can public data predict which Y Combinator startups get acquired or go public? I built a logistic regression model in Python on 1,432 YC companies to find out. It did no better than a one-line rule, each industry's historical exit rate. Along the way I caught a data leak that had inflated early results.
 
+The full write-up, with charts, is on the [project page](https://claude.ai/artifact/M9FSAXmBKU5U7QdrELhwcX).
+
 ## The answer
 
 On 899 companies from the 2015-2018 batches, the model's AUC was 0.562 and the industry rule's was 0.557. The gap of +0.004 has a 95% interval of -0.026 to +0.035, so it could easily be zero or negative. Across six rolling backtests the model averaged 0.531 against the rule's 0.551 and beat it in 1 of 6.
