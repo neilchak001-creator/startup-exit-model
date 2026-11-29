@@ -1,0 +1,10 @@
+{
+ "batch": "Fall 2026",
+ "locked_on": "2026-11-19",
+ "companies_scored": 235,
+ "companies_skipped_unseen_industry": 0,
+ "csv_sha256": "19dc3909f2d2906e5d3d2720cbb3d412cfac5fb16bc3ccc6a13d82716106ea66",
+ "code_sha": "b1c832d59e269b0c",
+ "data_sha256": "477ba1cf46715c89450e528bb738efe927deeecb74403655625e66deb583dd01",
+ "reveal": "publish predictions/private/2026-11-19_fall-2026.csv once the batch is old enough to judge"
+}

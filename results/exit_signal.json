@@ -1,0 +1,272 @@
+{
+ "source": "github.com/yc-oss/api companies/all.json",
+ "sha256": "477ba1cf46715c89450e528bb738efe927deeecb74403655625e66deb583dd01",
+ "matches_pinned_snapshot": true,
+ "counts": {
+  "all": 1658,
+  "used": 1432,
+  "incomplete": 180,
+  "outcome_text": 46
+ },
+ "exit_rate": {
+  "all": 0.297,
+  "used": 0.296,
+  "incomplete": 0.189,
+  "outcome_text": 0.739
+ },
+ "main": {
+  "train_years": "2006-2014",
+  "test_years": "2015-2018",
+  "n_train": 533,
+  "n_test": 899,
+  "exit_rate_train": 0.377,
+  "exit_rate_test": 0.248,
+  "test_rows_dropped_unseen_industry": 0,
+  "still_active_share": {
+   "train": 0.28,
+   "test": 0.471
+  },
+  "n_words": 13,
+  "rows": [
+   {
+    "model": "Base rate",
+    "auc": 0.5,
+    "auc_95": [
+     0.5,
+     0.5
+    ],
+    "brier": 0.2032,
+    "top10_exit_rate": 0.248,
+    "top10_95": [
+     0.219,
+     0.277
+    ]
+   },
+   {
+    "model": "Industry rate",
+    "auc": 0.557,
+    "auc_95": [
+     0.518,
+     0.599
+    ],
+    "brier": 0.1999,
+    "top10_exit_rate": 0.29,
+    "top10_95": [
+     0.208,
+     0.379
+    ]
+   },
+   {
+    "model": "Clean model",
+    "auc": 0.562,
+    "auc_95": [
+     0.519,
+     0.607
+    ],
+    "brier": 0.2022,
+    "top10_exit_rate": 0.367,
+    "top10_95": [
+     0.272,
+     0.468
+    ]
+   },
+   {
+    "model": "Leaky model",
+    "auc": 0.583,
+    "auc_95": [
+     0.541,
+     0.628
+    ],
+    "brier": 0.2028,
+    "top10_exit_rate": 0.322,
+    "top10_95": [
+     0.233,
+     0.422
+    ]
+   }
+  ],
+  "penalty": {
+   "Clean model": 100,
+   "Leaky model": 1
+  },
+  "clean_minus_industry_auc": {
+   "est": 0.004,
+   "ci95": [
+    -0.026,
+    0.035
+   ],
+   "share_of_resamples_clean_better": 0.604
+  },
+  "clean_minus_industry_brier": {
+   "est": 0.0023,
+   "ci95": [
+    -0.0013,
+    0.0061
+   ],
+   "note": "lower Brier is better"
+  },
+  "clean_minus_industry_top10": {
+   "est": 0.077,
+   "ci95": [
+    -0.028,
+    0.188
+   ],
+   "share_of_resamples_clean_better": 0.929
+  },
+  "brier_skill_vs_base": {
+   "Base rate": 0.0,
+   "Industry rate": 0.016,
+   "Clean model": 0.005,
+   "Leaky model": 0.002
+  },
+  "calibration": [
+   {
+    "quintile": 1,
+    "predicted": 0.298,
+    "actual": 0.222,
+    "n": 180
+   },
+   {
+    "quintile": 2,
+    "predicted": 0.346,
+    "actual": 0.212,
+    "n": 170
+   },
+   {
+    "quintile": 3,
+    "predicted": 0.369,
+    "actual": 0.227,
+    "n": 181
+   },
+   {
+    "quintile": 4,
+    "predicted": 0.386,
+    "actual": 0.245,
+    "n": 188
+   },
+   {
+    "quintile": 5,
+    "predicted": 0.468,
+    "actual": 0.333,
+    "n": 180
+   }
+  ],
+  "calibration_gap_points": [
+   7.6,
+   14.2
+  ],
+  "top_features": [
+   {
+    "feature": "word: data",
+    "std_coef": 0.131
+   },
+   {
+    "feature": "industry: Healthcare",
+    "std_coef": -0.08
+   },
+   {
+    "feature": "word: online",
+    "std_coef": -0.072
+   },
+   {
+    "feature": "word: simple",
+    "std_coef": 0.07
+   },
+   {
+    "feature": "industry: Government",
+    "std_coef": 0.064
+   },
+   {
+    "feature": "word: service",
+    "std_coef": 0.061
+   },
+   {
+    "feature": "word: analytics",
+    "std_coef": 0.057
+   },
+   {
+    "feature": "industry: Education",
+    "std_coef": -0.053
+   },
+   {
+    "feature": "industry: Real Estate and Construction",
+    "std_coef": 0.047
+   },
+   {
+    "feature": "word: way",
+    "std_coef": -0.047
+   }
+  ],
+  "leaky_fields_coef": {
+   "tag count": -0.194,
+   "region count": 0.029,
+   "has former names": -0.18,
+   "description length": 0.149,
+   "one-liner length": 0.074
+  }
+ },
+ "ablation_outcome_text_kept": {
+  "auc": 0.553,
+  "top_feature": "word: acquired",
+  "top_std_coef": 0.529,
+  "rows_added": 46,
+  "rows_added_in_train_years": 41,
+  "note": "most of these rows sit in training years, so the leak shows up as the top feature, not as a higher test score"
+ },
+ "rolling": [
+  {
+   "train_through": 2011,
+   "test_years": "2012-2013",
+   "n_test": 211,
+   "Industry rate": 0.441,
+   "Clean model": 0.417,
+   "Leaky model": 0.477
+  },
+  {
+   "train_through": 2012,
+   "test_years": "2013-2014",
+   "n_test": 227,
+   "Industry rate": 0.584,
+   "Clean model": 0.548,
+   "Leaky model": 0.469
+  },
+  {
+   "train_through": 2013,
+   "test_years": "2014-2015",
+   "n_test": 332,
+   "Industry rate": 0.595,
+   "Clean model": 0.571,
+   "Leaky model": 0.57
+  },
+  {
+   "train_through": 2014,
+   "test_years": "2015-2016",
+   "n_test": 407,
+   "Industry rate": 0.57,
+   "Clean model": 0.571,
+   "Leaky model": 0.587
+  },
+  {
+   "train_through": 2015,
+   "test_years": "2016-2017",
+   "n_test": 438,
+   "Industry rate": 0.56,
+   "Clean model": 0.525,
+   "Leaky model": 0.558
+  },
+  {
+   "train_through": 2016,
+   "test_years": "2017-2018",
+   "n_test": 492,
+   "Industry rate": 0.556,
+   "Clean model": 0.555,
+   "Leaky model": 0.592
+  }
+ ],
+ "rolling_mean": {
+  "Industry rate": 0.551,
+  "Clean model": 0.531,
+  "Leaky model": 0.542
+ },
+ "rolling_clean_beats_industry": 1
+}
